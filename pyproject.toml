@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neulab-sdk"
+dynamic = ["version"]
+description = "Python SDK for the NeuLab developer platform: agent traces, curated datasets, training, model deployment and agent model management"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []  # standard library only
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Neuwark" }]
+keywords = ["neulab", "neuwark", "llm", "fine-tuning", "agents", "observability", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://github.com/Neuwark/neulab-python#readme"
+Source = "https://github.com/Neuwark/neulab-python"
+Changelog = "https://github.com/Neuwark/neulab-python/blob/main/CHANGELOG.md"
+CLI = "https://github.com/Neuwark/neulab-cli"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.dynamic]
+version = { attr = "neulab._version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["neulab*"]
+
+[tool.setuptools.package-data]
+neulab = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: end-to-end tests against a running platform (need NEULAB_API_KEY and NEULAB_API_URL)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "I"]
+# Optional[...]: annotations stay evaluable on Python 3.9 (typing.get_type_hints).
+ignore = ["UP007", "UP045"]
